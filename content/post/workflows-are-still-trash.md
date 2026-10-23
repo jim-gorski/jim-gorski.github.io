@@ -6,7 +6,8 @@ tags:
 - WTF
 - website
 keywords:
-#thumbnailImage: //example.com/image.jpgdraft: true
+#thumbnailImage: //example.com/image.jpg
+draft: true
 ---
 Okay so there was a legacy workflow up there - maybe it's the problem
 <!--more-->

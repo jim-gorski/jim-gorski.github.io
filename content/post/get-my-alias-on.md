@@ -5,7 +5,8 @@ categories:
 tags:
 - website
 keywords:
-#thumbnailImage: //example.com/image.jpgdraft: true
+#thumbnailImage: //example.com/image.jpg
+draft: true
 ---
 So I've got a script and I'm trying it  
 <!--more-->

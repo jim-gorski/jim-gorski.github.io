@@ -5,7 +5,8 @@ categories:
 tags:
 - WTF
 keywords:
-#thumbnailImage: //example.com/image.jpgdraft: true
+#thumbnailImage: //example.com/image.jpg
+draft: true
 ---
 So maybe Hugo is hot trash too
 <!--more-->

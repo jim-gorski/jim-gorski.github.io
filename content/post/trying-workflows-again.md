@@ -6,7 +6,8 @@ tags:
 - website
 keywords:
 - tech
-#thumbnailImage: //example.com/image.jpgdraft: true
+#thumbnailImage: //example.com/image.jpg
+draft: true
 ---
 So some kind soul on Reddit suggested the .nojekyll empty file in the root directory
 <!--more-->
