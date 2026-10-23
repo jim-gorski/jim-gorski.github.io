@@ -7,7 +7,7 @@ tags:
 - Give Thanks
 keywords:
 - tech
-#thumbnailImage: //example.com/image.jpg
+#thumbnailImage: //example.com/image.jpgdraft: true
 ---
 So I was really struggling with the Hugo theme concept
 <!--more-->

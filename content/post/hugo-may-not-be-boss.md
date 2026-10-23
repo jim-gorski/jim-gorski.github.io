@@ -7,7 +7,7 @@ tags:
 - WTF
 keywords:
 - tech hugo github static
-#thumbnailImage: //example.com/image.jpg
+#thumbnailImage: //example.com/image.jpgdraft: true
 ---
 Fun facts about using Hugo to create a static web site - learned the hard way
 <!--more-->

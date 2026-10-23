@@ -1,7 +1,7 @@
 ---
 title: "Boycat Pic Is Back"
 date: 2022-03-16T15:05:36-04:00
-draft: false
+draft: true
 categories:
 - website
 tags:

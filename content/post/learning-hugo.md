@@ -5,7 +5,7 @@ categories:
 tags:
 - website
 keywords:
-#thumbnailImage: //example.com/image.jpg
+#thumbnailImage: //example.com/image.jpgdraft: true
 ---
 A million year ago I used to blog all the time.
 <!--more-->

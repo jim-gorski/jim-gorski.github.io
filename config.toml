@@ -46,8 +46,8 @@ canonifyurls = true
 # ------
 [author]
   name = "Jim Gorski"
-  bio = "Some things only happen to me"
-  job = "System Engineer"
+  bio = "Staff Security Engineer who makes security make sense to non-security people"
+  job = "Staff Security Engineer"
   location = "Cumming, GA"
   # Your Gravatar email. Overwrite `author.picture` everywhere in the blog
   # gravatarEmail = "thibaud.lepretre@gmail.com"
@@ -127,7 +127,7 @@ canonifyurls = true
   # -----------
   # Description
   # -----------
-  description = "jimgorski.com"
+  description = "Jim Gorski — Staff Security Engineer. Making security make sense to non-security people."
 
   # ------------------
   # Syntax highlighter

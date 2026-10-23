@@ -5,7 +5,7 @@ categories:
 tags:
 - website
 keywords:
-#thumbnailImage: //example.com/image.jpg
+#thumbnailImage: //example.com/image.jpgdraft: true
 ---
 So the script is up and running with a nice short alias to get me typing faster.
 <!--more-->

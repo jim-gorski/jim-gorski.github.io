@@ -6,7 +6,7 @@ tags:
 - website
 keywords:
 - tech
-#thumbnailImage: //example.com/image.jpg
+#thumbnailImage: //example.com/image.jpgdraft: true
 ---
 So github is pretty awesome.
 But the 'actions' idea is not good.
