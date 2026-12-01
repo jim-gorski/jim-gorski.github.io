@@ -18,8 +18,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Verify Hugo
-        run: /usr/bin/hugo version
+      - name: Verify pinned Hugo
+        run: ./scripts/verify-hugo-version.sh /usr/bin/hugo
 
       - name: Build Hugo preview
         run: /usr/bin/hugo --minify --baseURL https://www.jimgorski.net/ --destination output
