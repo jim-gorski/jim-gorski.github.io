@@ -1,8 +1,8 @@
-<div id="about">
+<div id="about" role="dialog" aria-modal="true" aria-labelledby="about-card-name">
   <div id="about-card">
-    <div id="about-btn-close">
-      <i class="fa fa-times"></i>
-    </div>
+    <a id="about-btn-close" href="#" aria-label="Close About panel">
+      <i class="fa fa-times" aria-hidden="true"></i>
+    </a>
     {{ with ($.Scratch.Get "authorPicture") }}
       <img id="about-card-picture" src="{{ . }}{{ if in . "//www.gravatar.com/avatar/" }}?s=110{{ end }}" alt="{{ i18n "global.author_picture" }}" />
     {{ end }}

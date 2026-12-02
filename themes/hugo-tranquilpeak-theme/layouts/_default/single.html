@@ -18,7 +18,6 @@
           <div class="post-content markdown">
             <div class="main-content-wrap">
               {{ .Content }}
-              {{ partial "post/gallery.html" . }}
             </div>
           </div>
           <div id="post-footer" class="post-footer main-content-wrap">
@@ -39,9 +38,5 @@
         </article>
         {{ partial "footer.html" . }}
       </div>
-      <div id="bottom-bar" class="post-bottom-bar" data-behavior="{{ .Scratch.Get "sidebarBehavior" }}">
-        {{ partial "post/actions.html" . }}
-      </div>
-      {{ partial "post/share-options.html" . }}
     </div>
 {{ partial "foot.html" . }}

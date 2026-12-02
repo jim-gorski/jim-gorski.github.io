@@ -42,14 +42,6 @@
                {{ with .Params.coverCaption }}hasCoverCaption{{ end }}">
 
         <div id="categories-archives" class="main-content-wrap">
-          <form id="filter-form" action="##">
-            <input name="category" type="text" class="form-control input--xlarge"
-                   placeholder="{{ i18n "global.search_category" }}" autofocus="autofocus">
-          </form>
-          <h5 class="archive-result text-color-base text-xlarge"
-              data-message-zero="{{ i18n "global.categories_found.zero" }}"
-              data-message-one="{{ i18n "global.categories_found.one" }}"
-              data-message-other="{{ i18n "global.categories_found.other" }}"></h5>
           <section class="boxes">
             {{ if $.Site.Params.hierarchicalCategories }}
               {{ range $.Scratch.GetSortedMapValues "categories-level-0" }}

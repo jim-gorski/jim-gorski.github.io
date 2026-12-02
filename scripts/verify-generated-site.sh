@@ -31,6 +31,15 @@ fi
 grep -Fq 'Staff Security Engineer who makes security make sense to non-security people' "$output_dir/index.html"
 grep -Fq 'The Person Who Solves Encrypted Email' "$output_dir/index.html"
 
+test -s "$output_dir/js/site.js"
+
+if grep -RniE --include='*.html' \
+  'jquery|fancybox|highlight\.js|prism\.js|algolia|moment\.js|MathJax|script-yqzy9wd' \
+  "$output_dir"; then
+  printf 'ERROR: Generated site references an obsolete client dependency.\n' >&2
+  exit 1
+fi
+
 draft_paths=(
   "post/post-2026-07-04-latest.3/index.html"
   "post/post-2026-07-04-latest.2/index.html"

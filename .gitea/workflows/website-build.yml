@@ -6,6 +6,7 @@ on:
       - main
       - pipeline-repair
       - theme-hugo-latest
+      - theme-debt-cleanup
   workflow_dispatch:
 
 jobs:
