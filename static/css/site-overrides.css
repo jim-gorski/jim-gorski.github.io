@@ -5,7 +5,7 @@
 }
 
 :root[data-scheme="light"] {
-    --card-background: rgba(255, 255, 255, 0.93);
+    --card-background: rgba(255, 255, 255, 0.86);
     --card-background-selected: rgba(216, 234, 221, 0.94);
 }
 
@@ -13,7 +13,7 @@
     --body-background: #08130c;
     --accent-color: #d7f4df;
     --accent-color-darker: #a8dab8;
-    --card-background: rgba(34, 47, 38, 0.93);
+    --card-background: rgba(34, 47, 38, 0.86);
     --card-background-selected: rgba(82, 126, 94, 0.34);
     --card-separator-color: rgba(221, 245, 227, 0.14);
 }
@@ -21,7 +21,7 @@
 body {
     background-color: var(--body-background);
     background-image:
-        linear-gradient(rgba(5, 27, 13, 0.76), rgba(5, 20, 10, 0.9)),
+        linear-gradient(rgba(5, 27, 13, 0.24), rgba(5, 20, 10, 0.46)),
         url("/images/cover.jpg");
     background-position: center;
     background-repeat: no-repeat;
@@ -31,7 +31,7 @@ body {
 
 :root[data-scheme="light"] body {
     background-image:
-        linear-gradient(rgba(236, 246, 239, 0.83), rgba(225, 239, 229, 0.93)),
+        linear-gradient(rgba(236, 246, 239, 0.42), rgba(225, 239, 229, 0.62)),
         url("/images/cover.jpg");
 }
 
