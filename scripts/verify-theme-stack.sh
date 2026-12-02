@@ -18,11 +18,14 @@ required_paths=(
   "$theme_dir/assets/scss/style.scss"
   "$theme_dir/layouts/baseof.html"
   "$repo_root/layouts/baseof.html"
+  "$repo_root/layouts/_partials/head/custom.html"
   "$repo_root/layouts/_partials/footer/custom.html"
   "$repo_root/assets/scss/custom.scss"
   "$compiled_css"
   "$repo_root/content/page/about/index.md"
   "$repo_root/content/page/archives/index.md"
+  "$repo_root/static/css/site-overrides.css"
+  "$repo_root/static/images/cover.jpg"
   "$swup_file"
 )
 

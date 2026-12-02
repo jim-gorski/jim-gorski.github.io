@@ -12,6 +12,8 @@ required_files=(
   "about/index.html"
   "archives/index.html"
   "categories/index.html"
+  "css/site-overrides.css"
+  "images/cover.jpg"
   "post/index.html"
   "post/the-person-who-solves-encrypted-email/index.html"
   "tags/index.html"
@@ -33,6 +35,8 @@ grep -Fq 'Staff Security Engineer who makes security make sense to non-security 
 grep -Fq 'The Person Who Solves Encrypted Email' "$output_dir/index.html"
 grep -Fq 'id=swup' "$output_dir/index.html"
 grep -Fq 'swup-4.10.0.min.js' "$output_dir/index.html"
+grep -Fq 'css/site-overrides.css' "$output_dir/index.html"
+grep -Fq 'images/cover.jpg' "$output_dir/css/site-overrides.css"
 grep -Fq 'I’m Jim Gorski' "$output_dir/about/index.html"
 
 test -s "$output_dir/vendor/swup-4.10.0.min.js"
