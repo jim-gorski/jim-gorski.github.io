@@ -1,9 +1,12 @@
 {{ range .menu }}
+  {{ $menuURL := strings.TrimSuffix "/" (.URL | relLangURL) }}
+  {{ $pageURL := strings.TrimSuffix "/" $.root.RelPermalink }}
+  {{ $isCurrent := eq $menuURL $pageURL }}
   <li class="sidebar-button">
     {{ if and (or (in .URL "://") (in .URL "mailto:") (in .URL "tel:") (in .URL "callto:") (in .URL "skype:")) (not (and $.root.Site.BaseURL (in .URL (printf "%s" $.root.Site.BaseURL)))) }}
       <a class="sidebar-button-link" href="{{ .URL | safeURL }}" target="_blank" rel="noopener" title="{{ .Name }}">
     {{ else }}
-      <a class="sidebar-button-link" href="{{ .URL | relLangURL }}" title="{{ .Name }}">
+      <a class="sidebar-button-link" href="{{ .URL | relLangURL }}" title="{{ .Name }}"{{ if $isCurrent }} aria-current="page"{{ end }}>
     {{ end }}
       {{ .Pre }}
       {{ $name := (i18n (printf "global.%s" .Identifier)) }}

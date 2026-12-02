@@ -32,6 +32,7 @@ grep -Fq 'Staff Security Engineer who makes security make sense to non-security 
 grep -Fq 'The Person Who Solves Encrypted Email' "$output_dir/index.html"
 
 test -s "$output_dir/js/site.js"
+test -s "$output_dir/css/site.css"
 
 if grep -RniE --include='*.html' \
   'jquery|fancybox|highlight\.js|prism\.js|algolia|moment\.js|MathJax|script-yqzy9wd' \

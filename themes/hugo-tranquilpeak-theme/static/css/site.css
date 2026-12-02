@@ -1,0 +1,187 @@
+:root {
+  --motion-fast: 140ms;
+  --motion-page: 220ms;
+  --motion-ease: cubic-bezier(.2, .75, .25, 1);
+  --sidebar-accent: rgba(255, 255, 255, .16);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body,
+#main,
+#sidebar,
+#header {
+  backface-visibility: hidden;
+}
+
+.sidebar-button-link {
+  border-left: 3px solid transparent;
+  box-sizing: border-box;
+  transition:
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    padding-left var(--motion-fast) var(--motion-ease);
+}
+
+.sidebar-button-link:hover,
+.sidebar-button-link:focus-visible {
+  background: rgba(255, 255, 255, .09);
+}
+
+.sidebar-button-link[aria-current="page"] {
+  background: var(--sidebar-accent);
+  border-left-color: #5dade2;
+  color: #fff;
+}
+
+.sidebar-button-link:focus-visible,
+#btn-open-sidebar:focus-visible,
+#about-btn-close:focus-visible,
+a:focus-visible {
+  outline: 2px solid #5dade2;
+  outline-offset: 3px;
+}
+
+.postShorten {
+  transition:
+    transform var(--motion-page) var(--motion-ease),
+    box-shadow var(--motion-page) ease;
+}
+
+.postShorten:hover {
+  transform: translateY(-2px);
+}
+
+#about {
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 180ms ease,
+    visibility 0s linear 180ms;
+}
+
+#about #about-card {
+  opacity: 0;
+  transform: translateY(-24px) scale(.985);
+  transition:
+    opacity 180ms ease,
+    transform 240ms var(--motion-ease);
+}
+
+#about:target {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+#about:target #about-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+#about-btn-close {
+  transition:
+    color var(--motion-fast) ease,
+    transform var(--motion-fast) var(--motion-ease);
+}
+
+#about-btn-close:hover,
+#about-btn-close:focus-visible {
+  transform: rotate(6deg) scale(1.08);
+}
+
+.js-enabled #main {
+  opacity: 0;
+}
+
+.js-enabled body.is-ready #main {
+  opacity: 1;
+  transition: opacity var(--motion-page) ease;
+}
+
+.js-enabled body.is-leaving #main {
+  opacity: 0;
+  transition: opacity 110ms ease;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+#sidebar {
+  view-transition-name: site-sidebar;
+}
+
+#header {
+  view-transition-name: site-header;
+}
+
+#main {
+  view-transition-name: site-main;
+}
+
+#cover {
+  view-transition-name: site-cover;
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(site-sidebar),
+::view-transition-new(site-sidebar),
+::view-transition-old(site-header),
+::view-transition-new(site-header),
+::view-transition-old(site-cover),
+::view-transition-new(site-cover) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(site-main) {
+  animation: page-out 120ms ease both;
+}
+
+::view-transition-new(site-main) {
+  animation: page-in var(--motion-page) var(--motion-ease) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (min-width: 768px) {
+  .sidebar-button-link:hover,
+  .sidebar-button-link:focus-visible {
+    padding-left: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

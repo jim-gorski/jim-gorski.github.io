@@ -1,6 +1,14 @@
 (function() {
   'use strict';
 
+  document.documentElement.classList.add('js-enabled');
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  requestAnimationFrame(function() {
+    document.body.classList.add('is-ready');
+  });
+
   var sidebar = document.getElementById('sidebar');
   var openButton = document.getElementById('btn-open-sidebar');
 
@@ -50,5 +58,30 @@
     if (window.innerWidth > 768) {
       setOpen(false);
     }
+  });
+
+  document.addEventListener('click', function(event) {
+    var link = event.target.closest('a');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        link.target || link.hasAttribute('download')) {
+      return;
+    }
+
+    var destination = new URL(link.href, window.location.href);
+    if (destination.origin !== window.location.origin ||
+        destination.pathname === window.location.pathname && destination.hash) {
+      return;
+    }
+
+    if (reduceMotion) {
+      return;
+    }
+
+    event.preventDefault();
+    document.body.classList.add('is-leaving');
+    window.setTimeout(function() {
+      window.location.assign(destination.href);
+    }, 130);
   });
 })();
