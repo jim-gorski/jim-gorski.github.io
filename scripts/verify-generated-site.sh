@@ -9,6 +9,7 @@ required_files=(
   "index.html"
   "index.xml"
   "sitemap.xml"
+  "about/index.html"
   "archives/index.html"
   "categories/index.html"
   "post/index.html"
@@ -30,14 +31,16 @@ fi
 
 grep -Fq 'Staff Security Engineer who makes security make sense to non-security people' "$output_dir/index.html"
 grep -Fq 'The Person Who Solves Encrypted Email' "$output_dir/index.html"
+grep -Fq 'id=swup' "$output_dir/index.html"
+grep -Fq 'swup-4.10.0.min.js' "$output_dir/index.html"
+grep -Fq 'I’m Jim Gorski' "$output_dir/about/index.html"
 
-test -s "$output_dir/js/site.js"
-test -s "$output_dir/css/site.css"
+test -s "$output_dir/vendor/swup-4.10.0.min.js"
 
 if grep -RniE --include='*.html' \
-  'jquery|fancybox|highlight\.js|prism\.js|algolia|moment\.js|MathJax|script-yqzy9wd' \
+  'tranquilpeak|script-yqzy9wd' \
   "$output_dir"; then
-  printf 'ERROR: Generated site references an obsolete client dependency.\n' >&2
+  printf 'ERROR: Generated site references the retired theme.\n' >&2
   exit 1
 fi
 

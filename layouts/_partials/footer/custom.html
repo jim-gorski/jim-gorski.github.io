@@ -1,0 +1,49 @@
+<script src="{{ "vendor/swup-4.10.0.min.js" | relURL }}"></script>
+<script>
+    (() => {
+        if (typeof Swup === 'undefined') return;
+
+        const normalizePath = (value) => {
+            const path = new URL(value, window.location.origin).pathname.replace(/\/+$/, '');
+            return path || '/';
+        };
+
+        const syncNavigation = () => {
+            const current = normalizePath(window.location.href);
+            document.querySelectorAll('#main-menu > li:not(.menu-bottom-section)').forEach((item) => {
+                const link = item.querySelector('a[href]');
+                if (!link) return;
+                const target = normalizePath(link.href);
+                const active = target === current || (target !== '/' && current.startsWith(`${target}/`));
+                item.classList.toggle('current', active);
+                if (active) link.setAttribute('aria-current', 'page');
+                else link.removeAttribute('aria-current');
+            });
+        };
+
+        const closeMobileMenu = () => {
+            const toggle = document.querySelector('#toggle-menu.is-active');
+            if (toggle) toggle.click();
+        };
+
+        const swup = new Swup({
+            cache: true,
+            containers: ['#swup'],
+            timeout: 10000
+        });
+
+        swup.hooks.on('content:replace', (visit) => {
+            const incomingBody = visit.to.document?.body;
+            if (incomingBody) document.body.className = incomingBody.className;
+        });
+
+        swup.hooks.on('visit:start', closeMobileMenu);
+
+        swup.hooks.on('page:view', () => {
+            syncNavigation();
+            document.querySelector('#swup')?.focus({ preventScroll: true });
+        });
+
+        syncNavigation();
+    })();
+</script>
