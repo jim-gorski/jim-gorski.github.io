@@ -17,17 +17,17 @@ jobs:
       - name: Verify reviewed preview
         run: ./scripts/assert-preview-current.sh
 
-      - name: Verify pinned Hugo
-        run: ./scripts/verify-hugo-version.sh /usr/bin/hugo
-
-      - name: Build Hugo site
-        run: /usr/bin/hugo --minify --destination output
+      - name: Build Hugo site with pinned compiler
+        run: ./scripts/build-site.sh --destination output
 
       - name: Prepare GitHub Pages output
         run: |
           cp CNAME output/CNAME
           touch output/.nojekyll
           test -s output/index.html
+
+      - name: Verify generated site
+        run: ./scripts/verify-generated-site.sh output
 
       - name: Publish GitHub mirror and Pages
         env:

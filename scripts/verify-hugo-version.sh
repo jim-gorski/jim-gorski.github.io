@@ -13,7 +13,7 @@ fi
 version_output="$($hugo_bin version)"
 
 case "$version_output" in
-  "hugo v${required_version} "*|"hugo v${required_version}+"*)
+  "hugo v${required_version} "*|"hugo v${required_version}+"*|"hugo v${required_version}-"*)
     printf 'Pinned Hugo version verified: %s\n' "$required_version"
     ;;
   *)

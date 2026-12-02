@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+output_dir="${1:-output}"
+
+required_files=(
+  "404.html"
+  "CNAME"
+  "index.html"
+  "index.xml"
+  "sitemap.xml"
+  "archives/index.html"
+  "categories/index.html"
+  "post/index.html"
+  "post/the-person-who-solves-encrypted-email/index.html"
+  "tags/index.html"
+)
+
+for relative_path in "${required_files[@]}"; do
+  if [ ! -s "$output_dir/$relative_path" ]; then
+    printf 'ERROR: Required generated file is missing: %s/%s\n' "$output_dir" "$relative_path" >&2
+    exit 1
+  fi
+done
+
+if [ "$(tr -d '\r\n' < "$output_dir/CNAME")" != "jimgorski.com" ]; then
+  printf 'ERROR: Generated CNAME is not jimgorski.com.\n' >&2
+  exit 1
+fi
+
+grep -Fq 'Staff Security Engineer who makes security make sense to non-security people' "$output_dir/index.html"
+grep -Fq 'The Person Who Solves Encrypted Email' "$output_dir/index.html"
+
+draft_paths=(
+  "post/post-2026-07-04-latest.3/index.html"
+  "post/post-2026-07-04-latest.2/index.html"
+  "post/so-this-post-was-dumped-up-on-dropbox/index.html"
+  "post/testing-my-janky-web-workflow-for-mobile/index.html"
+  "post/trying-workflows-again/index.html"
+  "post/still-hate-workflows/index.html"
+  "post/making-progress/index.html"
+  "post/get-my-alias-on/index.html"
+  "post/learning-hugo/index.html"
+  "post/workflows-are-still-trash/index.html"
+  "post/workflows-are-hot-trash/index.html"
+  "post/hugo-may-not-be-boss/index.html"
+  "post/boycat-pic-is-back/index.html"
+  "post/firstpost/index.html"
+)
+
+for relative_path in "${draft_paths[@]}"; do
+  if [ -e "$output_dir/$relative_path" ]; then
+    printf 'ERROR: Draft content was generated: %s/%s\n' "$output_dir" "$relative_path" >&2
+    exit 1
+  fi
+done
+
+printf 'Generated site verification passed: %s\n' "$output_dir"

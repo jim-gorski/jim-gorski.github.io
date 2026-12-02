@@ -1,0 +1,21 @@
+name: Hugo latest smoke test
+
+on:
+  push:
+    branches:
+      - theme-hugo-latest
+  schedule:
+    - cron: "17 10 * * 1"
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: website-build
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build with latest Hugo release
+        run: ./scripts/check-latest-hugo.sh

@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - pipeline-repair
+      - theme-hugo-latest
   workflow_dispatch:
 
 jobs:
@@ -18,17 +19,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Verify pinned Hugo
-        run: ./scripts/verify-hugo-version.sh /usr/bin/hugo
-
-      - name: Build Hugo preview
-        run: /usr/bin/hugo --minify --baseURL https://www.jimgorski.net/ --destination output
+      - name: Build Hugo preview with pinned compiler
+        run: ./scripts/build-site.sh --baseURL https://www.jimgorski.net/ --destination output
 
       - name: Prepare GitHub Pages output
         run: |
           cp CNAME output/CNAME
           touch output/.nojekyll
           test -s output/index.html
+
+      - name: Verify generated preview
+        run: ./scripts/verify-generated-site.sh output
 
       - name: Publish preview
         run: ./scripts/deploy-preview.sh
