@@ -14,7 +14,7 @@
 # use grunt task `build` to synchronize assets
 
 baseURL = "https://www.jimgorski.com/"
-languageCode = "en-us"
+locale = "en-US"
 defaultContentLanguage = "en-us"
 title = "jimgorski.com"
 theme = "hugo-tranquilpeak-theme"
@@ -40,23 +40,6 @@ canonifyurls = true
     endLevel = 3
     ordered = false
     startLevel = 1
-
-# ------
-# Author
-# ------
-[author]
-  name = "Jim Gorski"
-  bio = "Staff Security Engineer who makes security make sense to non-security people"
-  job = "Staff Security Engineer"
-  location = "Cumming, GA"
-  # Your Gravatar email. Overwrite `author.picture` everywhere in the blog
-  # gravatarEmail = "thibaud.lepretre@gmail.com"
-  # Your profile picture
-  # Overwritten by your gravatar image if `author.gravatarEmail` is filled
-  picture = "/images/jpg.jpg"
-  # Your Twitter username without the @. E.g : thibaudlepretre
-  twitter = "jimgorski"
-
 
 # ------------
 # Sidebar menu
@@ -350,3 +333,17 @@ canonifyurls = true
   # Customize copyright value "© 2022 <CUSTOMIZATION>. All Rights Reserved"
   #  [params.footer]
   #    copyright = "<a href=\"https://github.com/jim-gorski\">jim-gorski</a>"
+
+# ------
+# Author
+# ------
+[params.author]
+  name = "Jim Gorski"
+  bio = "Staff Security Engineer who makes security make sense to non-security people"
+  job = "Staff Security Engineer"
+  location = "Cumming, GA"
+  # Your Gravatar email. Overwrites params.author.picture when set.
+  # gravatarEmail = "thibaud.lepretre@gmail.com"
+  picture = "/images/jpg.jpg"
+  # Your Twitter username without the @.
+  twitter = "jimgorski"
