@@ -1,3 +1,2 @@
-{{ $sass := resources.Get "scss/style.scss" }}
-{{ $style := $sass | toCSS | minify | resources.Fingerprint "sha256" }}
+{{ $style := resources.Get "css/stack-v4.0.3.min.css" | resources.Fingerprint "sha256" }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}">

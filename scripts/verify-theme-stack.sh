@@ -4,6 +4,7 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 theme_dir="$repo_root/themes/hugo-theme-stack"
 swup_file="$repo_root/static/vendor/swup-4.10.0.min.js"
+compiled_css="$repo_root/assets/css/stack-v4.0.3.min.css"
 
 if [ -e "$repo_root/themes/hugo-tranquilpeak-theme" ]; then
   printf 'ERROR: Retired Tranquilpeak theme is still present.\n' >&2
@@ -19,6 +20,7 @@ required_paths=(
   "$repo_root/layouts/baseof.html"
   "$repo_root/layouts/_partials/footer/custom.html"
   "$repo_root/assets/scss/custom.scss"
+  "$compiled_css"
   "$repo_root/content/page/about/index.md"
   "$repo_root/content/page/archives/index.md"
   "$swup_file"
@@ -33,6 +35,18 @@ done
 
 if [ "$(tr -d '[:space:]' < "$theme_dir/UPSTREAM_VERSION")" != "v4.0.3" ]; then
   printf 'ERROR: Stack theme is not pinned to v4.0.3.\n' >&2
+  exit 1
+fi
+
+expected_css_sha="fb0af92d85b226e82785537951364a80a790c7632f4fe197be152ded52ad7f2f"
+if command -v sha256sum >/dev/null 2>&1; then
+  actual_css_sha="$(sha256sum "$compiled_css" | awk '{ print $1 }')"
+else
+  actual_css_sha="$(shasum -a 256 "$compiled_css" | awk '{ print $1 }')"
+fi
+
+if [ "$actual_css_sha" != "$expected_css_sha" ]; then
+  printf 'ERROR: Precompiled Stack stylesheet checksum mismatch.\n' >&2
   exit 1
 fi
 
