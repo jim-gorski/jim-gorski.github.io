@@ -1,1 +1,11 @@
 <link rel="stylesheet" href="{{ "css/site-overrides.css" | relURL }}">
+
+{{- $shareImage := site.Params.opengraph.image -}}
+<meta name="author" content="{{ site.Params.author }}">
+<meta name="theme-color" content="#237a46">
+<meta property="og:image" content="{{ absURL $shareImage }}">
+<meta property="og:image:alt" content="Green bamboo forest">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ absURL $shareImage }}">
+<meta name="twitter:image:alt" content="Green bamboo forest">

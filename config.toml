@@ -25,9 +25,13 @@ title = "Jim Gorski"
 
 [params]
   description = "Jim Gorski — Staff Security Engineer. Making security make sense to non-security people."
+  author = "Jim Gorski"
   favicon = "images/favicon.png"
   mainSections = ["post"]
   rssFullContent = true
+
+  [params.opengraph]
+    image = "images/cover.jpg"
 
   [params.footer]
     since = 2022
