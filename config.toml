@@ -1,4 +1,5 @@
 baseURL = "https://www.jimgorski.com/"
+disableHugoGeneratorInject = true
 defaultContentLanguage = "en"
 enableRobotsTXT = true
 hasCJKLanguage = false
