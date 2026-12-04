@@ -20,3 +20,12 @@ body {
         background-attachment: scroll;
     }
 }
+
+#main-menu li a {
+    color: #173323;
+}
+
+#main-menu li.current a,
+#main-menu li a:hover {
+    color: #0f5a2c;
+}
