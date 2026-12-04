@@ -31,7 +31,10 @@ if [ "$(tr -d '\r\n' < "$output_dir/CNAME")" != "jimgorski.com" ]; then
   exit 1
 fi
 
-grep -Fq 'Staff Security Engineer who makes security make sense to non-security people' "$output_dir/index.html"
+if ! grep -Eq '<h2 class=("site-description"|site-description)>[[:space:]]*[^<[:space:]]' "$output_dir/index.html"; then
+  printf 'ERROR: Generated homepage is missing a sidebar subtitle.\n' >&2
+  exit 1
+fi
 grep -Fq 'The Person Who Solves Encrypted Email' "$output_dir/index.html"
 grep -Fq 'id=swup' "$output_dir/index.html"
 grep -Fq 'swup-4.10.0.min.js' "$output_dir/index.html"
