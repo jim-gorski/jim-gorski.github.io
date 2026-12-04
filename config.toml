@@ -62,8 +62,8 @@ title = "Jim Gorski"
     enabled = false
 
   [params.colorScheme]
-    default = "auto"
-    toggle = true
+    default = "light"
+    toggle = false
 
   [params.imageProcessing]
     autoOrient = true
