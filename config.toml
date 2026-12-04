@@ -40,7 +40,7 @@ title = "Jim Gorski"
   [params.sidebar]
     avatar = "images/jpg.jpg"
     compact = false
-    subtitle = "Staff Security Engineer who makes security make sense to non-security people"
+    subtitle = "Breaking and making things.  Trying to remember to write it down.  Not always successfully."
 
   [params.article]
     headingAnchor = true
