@@ -17,7 +17,7 @@ body {
 }
 
 .left-sidebar {
-    background-color: rgba(255, 255, 255, 0.60);
+    background-color: var(--card-background);
     border: 1px solid rgba(255, 255, 255, 0.56);
     border-radius: 18px;
     padding: 1.5rem;
